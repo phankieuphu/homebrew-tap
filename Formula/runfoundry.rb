@@ -6,22 +6,22 @@ class Runfoundry < Formula
   on_macos do
     on_arm do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_darwin_arm64.tar.gz"
-      sha256 "198fcb81582d51575fce83b69b5c17092f3de690f729ec79dfa63edec7bfa211"
+      sha256 "8ac68c90feb0c89ae42ab501a0aaceb3ef050dd0f9b078ad04e39916f1626991"
     end
     on_intel do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_darwin_amd64.tar.gz"
-      sha256 "929aea3ad0b3f2bf66cce3214f42e2185522a27f8fff4812104e67407f7192ef"
+      sha256 "f82b9d83551f300451a389d81ec117b95f67fca267c6bb601f26c4c2deb769cb"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_linux_arm64.tar.gz"
-      sha256 "9c9a1bb7e6a4b5d1468f4a6e03cde42ec4f68d7909e51d9a2539e9f983fae901"
+      sha256 "c9667845bb6a810162c947b61b58f318dd7026516df1cde14d7a6386440293a2"
     end
     on_intel do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_linux_amd64.tar.gz"
-      sha256 "150ea6b350032810dd685f103d3ca4c8f8a91f06a6024326ab855c06b87bff0f"
+      sha256 "045406bc31383814df4a8347f709e860d350232cd7c5901789537e1b034cd6f0"
     end
   end
 
