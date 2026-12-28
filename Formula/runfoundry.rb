@@ -1,27 +1,27 @@
 class Runfoundry < Formula
   desc "Jenkins for the AI agent era — self-hosted YAML workflow runner for local AI CLIs"
   homepage "https://github.com/phankieuphu/RunFoundry"
-  version "1.0.0"
+  version "1.1.0"
 
   on_macos do
     on_arm do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_darwin_arm64.tar.gz"
-      sha256 "8ac68c90feb0c89ae42ab501a0aaceb3ef050dd0f9b078ad04e39916f1626991"
+      sha256 "282c7293ed66246ba79cf6e5bedc57306bc647c456e868ebc81b7ba16011d2c6"
     end
     on_intel do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_darwin_amd64.tar.gz"
-      sha256 "f82b9d83551f300451a389d81ec117b95f67fca267c6bb601f26c4c2deb769cb"
+      sha256 "edd4aba692883bc38192c24cc12abb71384b385a70815c0fb05082eff67771b7"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_linux_arm64.tar.gz"
-      sha256 "c9667845bb6a810162c947b61b58f318dd7026516df1cde14d7a6386440293a2"
+      sha256 "477be9afebf397cdd840dabece45f83275f01e5ac4ac70a857044a630762f9ed"
     end
     on_intel do
       url "https://github.com/phankieuphu/RunFoundry/releases/download/v#{version}/runfoundry_#{version}_linux_amd64.tar.gz"
-      sha256 "045406bc31383814df4a8347f709e860d350232cd7c5901789537e1b034cd6f0"
+      sha256 "6fc310cac563100372d9938a4415f69465c57d66826c8dc86aba38ae26bedfc3"
     end
   end
 
@@ -33,14 +33,16 @@ class Runfoundry < Formula
     <<~EOS
       RunFoundry stores runs and chats in PostgreSQL.
 
-      Quick start (demo mode, no API keys needed):
+      Quick start:
         createdb runfoundry
-        runfoundry
+        runfoundry -check-providers
+        runfoundry            # background service, live, FULL ACCESS
       Then open http://127.0.0.1:7340
 
-      Run with your locally signed-in AI CLIs (Claude Code, Codex, Antigravity):
-        runfoundry -check-providers
-        runfoundry -live -full-access
+      Full access lets AI CLIs edit files and run commands without a sandbox.
+      Read-only:  runfoundry restart --no-full-access
+      Demo mode:  runfoundry restart -live=false
+      Manage it:  runfoundry status | logs | stop
     EOS
   end
 
